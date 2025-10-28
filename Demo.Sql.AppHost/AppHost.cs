@@ -8,9 +8,10 @@ var sqlServer = builder.AddSqlServer("sqlserver", password: saPassword)
                      //Lifetime can be set to any container. It is not strictly necessary and it depends on your needs
                      //The deafault is ContainerLifetime.Session -> gets deleted when the app host stops
                      .WithLifetime(ContainerLifetime.Persistent)
-                     .WithDataVolume("sqldata");
+                     .WithDataVolume("sqldata")
+                     .WithHostPort(12345);
 
-var database = sqlServer.AddDatabase(name: "sqlserverdemo", databaseName: "weather");
+var database = sqlServer.AddDatabase(name: "sqlserverdemo", databaseName: "Weather");
 
 var apiService = builder.AddProject<Projects.Demo_Sql_ApiService>("apiservice")
     .WithHttpHealthCheck("/health")
