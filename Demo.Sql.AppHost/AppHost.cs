@@ -4,6 +4,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 //Look at the secrets.json file for the password
 var saPassword = builder.AddParameter("sqlserverpassword", secret: true);
 
+//Use it for environment-specific configurations if needed
+var environment = builder.Environment.EnvironmentName;
 
 
 var sqlServer = builder.AddSqlServer("sqlserver", password: saPassword)
