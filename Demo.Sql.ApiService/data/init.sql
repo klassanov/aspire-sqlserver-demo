@@ -9,15 +9,30 @@ USE weather;
 GO
 
 -- Create the Summary table
-IF OBJECT_ID(N'Summary', N'U') IS NULL
+IF OBJECT_ID(N'Summaries', N'U') IS NULL
 BEGIN
     CREATE TABLE Summary
     (
         Id        INT PRIMARY KEY IDENTITY(1,1) ,
-        FirstName VARCHAR(255) NOT NULL,
-        LastName  VARCHAR(255) NOT NULL,
-        Email     VARCHAR(255) NULL,
-        Phone     VARCHAR(255) NULL
+        [Description] VARCHAR(255) NOT NULL
     );
+END;
+GO
+
+-- Insert initial data into the Summary table
+IF NOT EXISTS (SELECT 1 FROM Summary)
+BEGIN
+    INSERT INTO Summary ([Description])
+    VALUES
+    ('Freezing'),
+    ('Bracing'),
+    ('Chilly'),
+    ('Cool'),
+    ('Mild'),
+    ('Warm'),
+    ('Balmy'),
+    ('Hot'),
+    ('Sweltering'),
+    ('Scorching');
 END;
 GO
